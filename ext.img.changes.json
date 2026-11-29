@@ -1,0 +1,12 @@
+[
+ {
+  "offset": 2125960,
+  "length": 8,
+  "cau_truc": "ValidDataLength cua DATA/J72.PNG"
+ },
+ {
+  "offset": 2125976,
+  "length": 8,
+  "cau_truc": "DataLength cua DATA/J72.PNG"
+ }
+]

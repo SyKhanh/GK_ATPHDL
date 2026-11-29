@@ -12,6 +12,7 @@ Quy tắc:
 from exfat import ExFAT
 from case2 import thuc_hien_case2, sua_case2
 from case1 import Case1
+from case_ext import phuc_hoi_case_ext, lam_hong_kich_thuoc, sua_case_ext
 class BaiLam:
     def __init__(self, log):
         self.log = log
@@ -41,7 +42,7 @@ class BaiLam:
 
     def case_ext(self, img, out):
         """Tình huống mở rộng nhóm đã chọn (khai trong nhom.json)."""
-        raise NotImplementedError("case_ext")
+        phuc_hoi_case_ext(img, out, self.log)
 
     # --------------------------------------------------------------- cộng điểm
     def repair(self, img, case, anh_moi):
@@ -53,6 +54,9 @@ class BaiLam:
         if str(case) == "2":
             sua_case2(img, anh_moi, self.log)
             return
+        if str(case) == "ext":
+            sua_case_ext(img, anh_moi, self.log)
+            return
         raise NotImplementedError(f"repair case {case}")
 
     def corrupt(self, img, dac_ta, anh_hong):
@@ -60,4 +64,4 @@ class BaiLam:
         Trả về danh sách vùng đã sửa (giảng viên đối chiếu tự động):
             [{"offset": 1234, "length": 4, "cau_truc": "BPB_RootClus (sector 0)"}, ...]
         Mọi byte thay đổi phải nằm trong các vùng này và không được chạm vùng dữ liệu tập tin."""
-        raise NotImplementedError("corrupt")
+        return lam_hong_kich_thuoc(img, dac_ta, anh_hong, self.log)

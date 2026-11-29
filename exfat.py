@@ -1,10 +1,4 @@
-"""Core exFAT chỉ đọc cho ảnh volume của đồ án (byte 0 là Boot Sector).
-Case 1: doc_boot_tho(img), rồi ExFAT(img, log, hieu_chinh={...}).
-Case 2: liet_ke_file(), doc_bitmap(), da_cap_phat(), doc_theo_runs().
-Case 3: offset_cluster(), doc_cluster(), doc_theo_runs() để thử ghép JPEG.
-Runs là danh sách (cluster đầu, số cluster liên tiếp), theo thứ tự của file.
-"""
-import hashlib
+import hashlib 
 from datetime import datetime
 from tienich import exfat_boot_checksum, exfat_set_checksum
 
@@ -24,7 +18,6 @@ def doc_boot_tho(img):
         "fat_count": img.u8(0x6E),
     }
 
-
 def kiem_tra_boot_checksum(img, bytes_per_sector, backup=False):
     """Kiểm tra toàn bộ sector checksum của vùng boot chính hoặc dự phòng."""
     start = (12 if backup else 0) * bytes_per_sector
@@ -32,9 +25,8 @@ def kiem_tra_boot_checksum(img, bytes_per_sector, backup=False):
     word = exfat_boot_checksum(boot, bytes_per_sector).to_bytes(4, "little")
     return img.doc(start + len(boot), bytes_per_sector) == word * (bytes_per_sector // 4)
 
-
 def _mtime(raw):
-    time = int.from_bytes(raw[12:14], "little")
+    time = int.from_bytes(raw[12:14], "little")  # Offset 0C 4 byte 
     date = int.from_bytes(raw[14:16], "little")
     try:
         return datetime(1980 + (date >> 9), (date >> 5) & 15, date & 31,
@@ -43,9 +35,7 @@ def _mtime(raw):
     except ValueError:
         return None
 
-
 def doc_entry_thu_muc(data):
-    """Đọc metadata, kể cả khi cluster đầu của tập tin bị hỏng."""
     entries = []
     next_entry = 0
     while next_entry + 32 <= len(data):
@@ -76,10 +66,10 @@ def doc_entry_thu_muc(data):
             "mtime": _mtime(raw),
             "entry_index_bytes": p,
             "checksum_khop": exfat_set_checksum(raw) == int.from_bytes(raw[2:4], "little"),
+            "entry_set": raw,
         })
         next_entry = end
     return entries
-
 
 def _fat_chain(img, first, fat_offset, count):
     seen = set()
@@ -93,7 +83,6 @@ def _fat_chain(img, first, fat_offset, count):
         if cluster == 0xFFFFFFFF:
             break
 
-
 def _root_blocks(img, first, heap, size, fat, count, log):
     for cluster in _fat_chain(img, first, fat, count):
         offset = heap + (cluster - 2) * size
@@ -104,13 +93,11 @@ def _root_blocks(img, first, heap, size, fat, count, log):
         if 0 in block[::32]:
             break
 
-
 def doc_thu_muc_goc(img, root_cluster, heap_offset, cluster_size,
                      fat_byte_offset, cluster_count, log=None):
     """Giao diện tương thích với bai_lam.py đã viết trước đây."""
     return b"".join(block for _, block in _root_blocks(
         img, root_cluster, heap_offset, cluster_size, fat_byte_offset, cluster_count, log))
-
 
 class ExFAT:
     def __init__(self, img, log=None, hieu_chinh=None):
@@ -257,7 +244,6 @@ class ExFAT:
                 valid -= read
 
     def doc_theo_runs(self, entry, runs):
-        """Đọc nội dung theo các mảnh do người làm case đề xuất."""
         return b"".join(self._file_chunks(entry, list(runs)))
 
     def doc_file(self, entry):
