@@ -1,0 +1,5 @@
+Bien ban hop nhom do an phuc hoi du lieu.
+Ghi chu: kiem tra lai offset truoc khi sua anh.
+Tai lieu tham khao: dac ta he thong tap tin.
+Thanh vien vang mat: khong.
+Ma kiem tra: EDC3B78B

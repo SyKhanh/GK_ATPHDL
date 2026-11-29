@@ -1,0 +1,38 @@
+{"t": 0.0, "loai": "buoc", "msg": "Boot sector (giá trị đang ghi, 3 trường có thể sai): FatOffset", "offset": "0x50", "gia_tri": 1984}
+{"t": 0.0, "loai": "buoc", "msg": "Boot sector: ClusterHeapOffset", "offset": "0x58", "gia_tri": 4224}
+{"t": 0.001, "loai": "buoc", "msg": "Boot sector: SectorsPerClusterShift", "offset": "0x6d", "gia_tri": 2}
+{"t": 0.001, "loai": "buoc", "msg": "Boot sector (tin dùng): VolumeLength", "offset": "0x48", "gia_tri": 1048576}
+{"t": 0.001, "loai": "buoc", "msg": "Boot sector (tin dùng): FatLength", "offset": "0x54", "gia_tri": 1022}
+{"t": 0.001, "loai": "buoc", "msg": "Boot sector (tin dùng): ClusterCount", "offset": "0x5c", "gia_tri": 130560}
+{"t": 0.001, "loai": "buoc", "msg": "Boot sector (tin dùng): FirstClusterOfRootDirectory", "offset": "0x60", "gia_tri": 8}
+{"t": 0.001, "loai": "buoc", "msg": "Boot sector (tin dùng): BytesPerSectorShift", "offset": "0x6c", "gia_tri": 9}
+{"t": 0.001, "loai": "buoc", "msg": "Boot sector (tin dùng): NumberOfFats", "offset": "0x6e", "gia_tri": 1}
+{"t": 0.001, "loai": "buoc", "msg": "Boot sector (tin dùng): VolumeFlags", "offset": "0x6a", "gia_tri": 0}
+{"t": 0.001, "loai": "buoc", "msg": "Backup Boot Sector: FatOffset", "offset": "0x1850", "gia_tri": 1984}
+{"t": 0.001, "loai": "buoc", "msg": "Backup Boot Sector: ClusterHeapOffset", "offset": "0x1858", "gia_tri": 4224}
+{"t": 0.001, "loai": "buoc", "msg": "Backup Boot Sector: SectorsPerClusterShift", "offset": "0x186d", "gia_tri": 2}
+{"t": 0.004, "loai": "buoc", "msg": "Boot Checksum (chính, dự phòng) khớp?", "offset": "0x1600", "gia_tri": [true, true]}
+{"t": 0.004, "loai": "quyet_dinh", "msg": "Không dùng bản sao và checksum để chọn giá trị: đề cho biết cả hai vùng boot đều bị sửa và checksum đã được tính lại. Suy ra ba trường từ FAT, thư mục gốc và cluster heap."}
+{"t": 0.005, "loai": "buoc", "msg": "Tìm thấy chữ ký FAT (FAT[0]=0xFFFFFFF8, FAT[1]=0xFFFFFFFF)", "offset": "0x100000", "gia_tri": "f8 ff ff ff ff ff ff ff"}
+{"t": 0.005, "loai": "buoc", "msg": "FAT[root=8]", "offset": "0x100020", "gia_tri": "0xffffffff"}
+{"t": 0.005, "loai": "quyet_dinh", "msg": "FatOffset = 0x100000 / 512 = 2048 sector", "gia_tri": 2048, "gia_tri_cu": 1984}
+{"t": 0.005, "loai": "buoc", "msg": "Entry Allocation Bitmap (0x81) của thư mục gốc", "offset": "0x206040", "gia_tri": {"first_cluster": 2, "data_length": 16320}}
+{"t": 0.005, "loai": "buoc", "msg": "Entry Up-case Table (0x82)", "offset": "0x206060", "gia_tri": {"table_checksum": "0xe619d30d", "first_cluster": 6, "data_length": 5836}}
+{"t": 0.006, "loai": "buoc", "msg": "FAT[2]", "offset": "0x100008", "gia_tri": "0x00000003"}
+{"t": 0.006, "loai": "buoc", "msg": "FAT[3]", "offset": "0x10000c", "gia_tri": "0x00000004"}
+{"t": 0.006, "loai": "buoc", "msg": "FAT[4]", "offset": "0x100010", "gia_tri": "0x00000005"}
+{"t": 0.006, "loai": "buoc", "msg": "FAT[5]", "offset": "0x100014", "gia_tri": "0xffffffff"}
+{"t": 0.006, "loai": "buoc", "msg": "FAT[6]", "offset": "0x100018", "gia_tri": "0x00000007"}
+{"t": 0.006, "loai": "buoc", "msg": "FAT[7]", "offset": "0x10001c", "gia_tri": "0xffffffff"}
+{"t": 0.006, "loai": "buoc", "msg": "Độ dài chuỗi FAT (bitmap, up-case)", "gia_tri": [4, 2]}
+{"t": 0.006, "loai": "quyet_dinh", "msg": "Ứng viên SectorsPerClusterShift thoả ceil(DataLength/cs) = độ dài chuỗi FAT và FAT + ClusterCount·cs ≤ VolumeLength", "gia_tri": [3]}
+{"t": 0.007, "loai": "buoc", "msg": "Ứng viên heap: cs=4096, TableChecksum up-case khớp tại", "offset": "0x204000", "gia_tri": "0xe619d30d"}
+{"t": 0.007, "loai": "buoc", "msg": "Bit bitmap của cluster bitmap/up-case/gốc = 1, bitmap tại", "offset": "0x200000"}
+{"t": 0.012, "loai": "quyet_dinh", "msg": "Ứng viên (SectorsPerClusterShift, ClusterHeapOffset) qua kiểm tra nội dung", "gia_tri": [[3, 4096]]}
+{"t": 0.015, "loai": "buoc", "msg": "Ứng viên shift=3, heap=4096: điểm chữ ký tập tin", "gia_tri": 5}
+{"t": 0.015, "loai": "quyet_dinh", "msg": "Giá trị đúng", "FatOffset": 2048, "ClusterHeapOffset": 4096, "SectorsPerClusterShift": 3, "cluster_size": 4096, "gia_tri_sai": [1984, 4224, 2]}
+{"t": 0.016, "loai": "buoc", "msg": "Trích xuất DATA/H83.JPG", "offset": "0x207020", "gia_tri": {"size": 160863, "runs": [[10, 40]], "chu_ky_hop_le": true}}
+{"t": 0.016, "loai": "buoc", "msg": "Trích xuất DATA/X50.PNG", "offset": "0x207080", "gia_tri": {"size": 224057, "runs": [[50, 55]], "chu_ky_hop_le": true}}
+{"t": 0.017, "loai": "buoc", "msg": "Trích xuất DATA/N11.PDF", "offset": "0x2070e0", "gia_tri": {"size": 141483, "runs": [[105, 35]], "chu_ky_hop_le": true}}
+{"t": 0.017, "loai": "buoc", "msg": "Trích xuất DATA/Z53.TXT", "offset": "0x207140", "gia_tri": {"size": 268, "runs": [[140, 1]], "chu_ky_hop_le": true}}
+{"t": 0.018, "loai": "buoc", "msg": "Trích xuất DATA/G04.JPG", "offset": "0x2071a0", "gia_tri": {"size": 316293, "runs": [[141, 78]], "chu_ky_hop_le": true}}

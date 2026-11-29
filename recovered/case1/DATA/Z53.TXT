@@ -1,0 +1,7 @@
+Bien ban hop nhom do an phuc hoi du lieu.
+Tai lieu tham khao: dac ta he thong tap tin.
+Thanh vien vang mat: khong.
+Ghi chu: kiem tra lai offset truoc khi sua anh.
+Noi dung: phan cong doc cau truc va viet chuong trinh.
+Han nop bao cao: cuoi tuan.
+Ma kiem tra: B5DD271A
